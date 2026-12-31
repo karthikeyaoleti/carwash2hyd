@@ -1,0 +1,655 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap");
+@import "tailwindcss";
+
+/* ============================================================================
+   CARWASH2HYD — Light White & Blue-Grey Automotive Theme
+   Palette:
+     White:            #FFFFFF
+     Light blue-grey:  #E9EEF2
+     Soft blue-grey:   #C7D2DC
+     Muted steel blue: #647789
+     Deep slate text:  #263746
+     Midnight blue:    #17232E (accents only)
+   ============================================================================ */
+
+:root {
+  --white: #ffffff;
+  --cool-grey: #e9eef2;
+  --blue-grey: #c7d2dc;
+  --steel: #647789;
+  --slate: #263746;
+  --midnight: #17232e;
+
+  /* Semantic aliases for existing Tailwind v4 theme utilities */
+  --paper: #e9eef2;
+  --linen: #e9eef2;
+  --surface: #ffffff;
+  --foreground: #263746;
+  --ink: #17232e;
+  --ink-soft: #263746;
+  --champagne: #647789;
+  --champagne-bright: #c7d2dc;
+  --muted: #4a5b6a;
+  --muted-dark: #c7d2dc;
+  --rule: #e9eef2;
+  --rule-strong: #c7d2dc;
+
+  --font-manrope: "Manrope", var(--font-jakarta), Arial, Helvetica, sans-serif;
+}
+
+@theme inline {
+  --color-background: var(--paper);
+  --color-foreground: var(--foreground);
+  --color-paper: var(--paper);
+  --color-linen: var(--linen);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-champagne: var(--champagne);
+  --color-champagne-bright: var(--champagne-bright);
+  --color-muted: var(--muted);
+  --color-muted-dark: var(--muted-dark);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --font-display: var(--font-manrope);
+  --font-sans: var(--font-manrope);
+}
+
+/* Base Reset & Typography */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  background-color: var(--white);
+  color: var(--slate);
+  font-family: var(--font-manrope);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.font-display {
+  font-family: var(--font-manrope);
+  letter-spacing: -0.025em;
+}
+
+::selection {
+  background-color: var(--blue-grey);
+  color: var(--midnight);
+}
+
+a,
+button,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--steel);
+  outline-offset: 2px;
+}
+
+/* Custom Select Chevron (Light Surfaces) */
+.custom-select {
+  color-scheme: light;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%23263746' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+  background-size: 11px 7px;
+  padding-right: 2.5rem;
+}
+
+.custom-select:disabled {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%23647789' stroke-opacity='0.6' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+.custom-select option {
+  background-color: #ffffff;
+  color: #17232e;
+}
+
+/* ============================================================================
+   1. Navbar — White, Deep Slate Text
+   ============================================================================ */
+header {
+  background: #ffffff;
+  border-bottom: 1px solid #c7d2dc;
+  box-shadow: 0 1px 12px rgba(23, 35, 46, 0.06);
+  backdrop-filter: none;
+}
+
+header nav a {
+  color: #263746;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+header nav a[aria-label*="home"] {
+  color: #17232e;
+}
+
+header nav a[aria-label*="home"] > span:first-child {
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: #17232e;
+}
+
+header nav a[aria-label*="home"] > span:first-child > span {
+  color: #647789;
+}
+
+header nav a[aria-label*="home"] > span:last-child {
+  color: #647789;
+}
+
+header nav a[href^="#"]:not([aria-label*="home"]):hover {
+  color: #17232e;
+}
+
+header nav a[target="_blank"] {
+  background-color: #647789;
+  border: 1px solid #647789;
+  border-radius: 6px;
+  color: #ffffff;
+  min-height: 42px;
+}
+
+header nav a[target="_blank"]:hover {
+  background-color: #263746;
+  border-color: #263746;
+  color: #ffffff;
+}
+
+header nav button {
+  background-color: #ffffff;
+  border: 1px solid #c7d2dc;
+  border-radius: 6px;
+  color: #263746;
+}
+
+header nav button:hover {
+  border-color: #647789;
+  color: #17232e;
+}
+
+#mobile-navigation {
+  background-color: #ffffff;
+  border-top: 1px solid #c7d2dc;
+}
+
+#mobile-navigation a[href^="#"] {
+  color: #263746;
+  border-color: #e9eef2;
+}
+
+#mobile-navigation a[href^="#"]:hover {
+  color: #17232e;
+}
+
+#mobile-navigation a[href="#contact"] {
+  background-color: #e9eef2;
+  border: 1px solid #c7d2dc;
+  border-radius: 6px;
+  color: #17232e;
+}
+
+#mobile-navigation a[target="_blank"] {
+  background-color: #647789;
+  border: 1px solid #647789;
+  border-radius: 6px;
+  color: #ffffff;
+}
+
+/* ============================================================================
+   2. Hero — Automotive Photography with Subtle Blue-Grey Atmosphere
+   ============================================================================ */
+#home {
+  background-color: #17232e;
+}
+
+#home > div[aria-hidden="true"]:nth-of-type(1) {
+  background: linear-gradient(
+    to top,
+    rgba(23, 35, 46, 0.88) 0%,
+    rgba(38, 55, 70, 0.44) 52%,
+    rgba(23, 35, 46, 0.22) 100%
+  );
+}
+
+#home > div[aria-hidden="true"]:nth-of-type(2) {
+  background: linear-gradient(
+    to right,
+    rgba(23, 35, 46, 0.76) 0%,
+    rgba(100, 119, 137, 0.26) 55%,
+    transparent 100%
+  );
+}
+
+#home > div.relative.z-10 {
+  padding-top: 9.5rem;
+}
+
+#home h1 {
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+  color: #ffffff;
+}
+
+#home h1 span {
+  color: #c7d2dc;
+}
+
+#home p.hero-reveal {
+  color: #c7d2dc;
+}
+
+#home p.hero-reveal span {
+  background-color: #c7d2dc;
+}
+
+#home p.hero-reveal-delay-2 {
+  color: #e9eef2;
+}
+
+#home a[href="#daily-wash"] {
+  background-color: #647789;
+  border: 1px solid #647789;
+  border-radius: 6px;
+  color: #ffffff;
+}
+
+#home a[href="#daily-wash"]:hover {
+  background-color: #263746;
+  border-color: #c7d2dc;
+  color: #ffffff;
+}
+
+#home a[target="_blank"] {
+  background-color: transparent;
+  border: 1px solid rgba(199, 210, 220, 0.65);
+  border-radius: 6px;
+  color: #ffffff;
+}
+
+#home a[target="_blank"]:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+#home .border-t {
+  border-color: rgba(199, 210, 220, 0.28);
+}
+
+#home .sm\:border-l {
+  border-color: rgba(199, 210, 220, 0.24);
+}
+
+#home .text-white\/45 {
+  color: #c7d2dc;
+}
+
+/* ============================================================================
+   3. About — Pure White
+   ============================================================================ */
+#about {
+  background-color: #ffffff;
+  color: #263746;
+  border-bottom: 1px solid #c7d2dc;
+}
+
+#about h2 {
+  color: #17232e;
+  font-weight: 700;
+}
+
+#about .text-champagne {
+  color: #647789;
+}
+
+#about .bg-champagne {
+  background-color: #647789;
+}
+
+#about .border-champagne {
+  border-color: #647789;
+}
+
+#about .text-muted {
+  color: #263746;
+}
+
+#about strong,
+#about dd {
+  color: #17232e;
+}
+
+#about dl {
+  border-top-color: #c7d2dc;
+}
+
+#about dl > div {
+  border-color: #e9eef2;
+}
+
+#about dd a:hover {
+  color: #647789;
+}
+
+/* ============================================================================
+   4. How It Works — Light Blue-Grey (#E9EEF2)
+   ============================================================================ */
+#how-it-works {
+  background-color: #e9eef2;
+  color: #263746;
+  border-bottom: 1px solid #c7d2dc;
+}
+
+#how-it-works h2,
+#how-it-works h3 {
+  color: #17232e;
+  font-weight: 700;
+}
+
+#how-it-works .text-champagne,
+#how-it-works [class*="text-champagne"] {
+  color: #647789;
+}
+
+#how-it-works .bg-champagne {
+  background-color: #647789;
+}
+
+#how-it-works .border-rule-strong {
+  border-color: #c7d2dc;
+}
+
+#how-it-works .text-muted {
+  color: #263746;
+}
+
+/* ============================================================================
+   5. Coverage — White (#FFFFFF) with Light Blue-Grey Accents
+   ============================================================================ */
+#coverage {
+  background-color: #ffffff;
+  color: #263746;
+  border-bottom: 1px solid #c7d2dc;
+}
+
+#coverage h2,
+#coverage h3 {
+  color: #17232e;
+  font-weight: 700;
+}
+
+#coverage .text-champagne {
+  color: #647789;
+}
+
+#coverage .bg-champagne {
+  background-color: #647789;
+}
+
+#coverage .text-muted {
+  color: #263746;
+}
+
+#coverage .text-ink {
+  color: #17232e;
+}
+
+#coverage .border-ink {
+  border-color: #17232e;
+}
+
+#coverage .border-rule-strong {
+  border-color: #c7d2dc;
+}
+
+#coverage .bg-surface {
+  background-color: #e9eef2;
+  border-color: #c7d2dc;
+  border-radius: 8px;
+}
+
+#coverage .bg-surface .border-rule {
+  border-color: #c7d2dc;
+}
+
+#coverage span.border-champagne-bright {
+  background-color: #17232e;
+  border-color: #647789;
+}
+
+#coverage span.rounded-full.bg-ink {
+  background-color: #263746;
+}
+
+#coverage svg circle[fill="none"] {
+  stroke: #c7d2dc;
+}
+
+#coverage svg line {
+  stroke: #647789;
+}
+
+#coverage svg circle[fill="#c5aa74"] {
+  fill: #647789;
+  fill-opacity: 0.2;
+}
+
+#coverage svg circle[stroke="#c5aa74"] {
+  fill: #17232e;
+  stroke: #647789;
+}
+
+#coverage svg circle[fill="#161615"] {
+  fill: #263746;
+}
+
+#coverage svg circle[fill="#9e8149"] {
+  fill: #647789;
+}
+
+#coverage svg text[fill="#161615"] {
+  fill: #17232e;
+}
+
+#coverage svg text[fill="#4b4c48"] {
+  fill: #263746;
+}
+
+#coverage svg text[fill="#9e8149"] {
+  fill: #647789;
+}
+
+#coverage button.bg-ink {
+  background-color: #263746;
+  border: 1px solid #263746;
+  border-radius: 6px;
+  color: #ffffff;
+}
+
+#coverage button.bg-ink:hover {
+  background-color: #647789;
+  border-color: #647789;
+  color: #ffffff;
+}
+
+#coverage .border-t-2 {
+  border-top-color: #17232e;
+}
+
+#coverage button.group:hover,
+#coverage button.group.bg-surface {
+  background-color: #e9eef2;
+}
+
+#coverage button.group > span[aria-hidden="true"] {
+  background-color: #647789;
+}
+
+#coverage button.group span.font-display {
+  color: #17232e;
+  font-weight: 700;
+}
+
+#coverage button.group:hover span.font-display {
+  color: #647789;
+}
+
+/* ============================================================================
+   6. Footer — Deep Slate (#263746)
+   ============================================================================ */
+footer {
+  background-color: #263746;
+  color: #ffffff;
+  border-top: 1px solid #3c5061;
+}
+
+footer h3,
+footer span.text-champagne-bright {
+  color: #c7d2dc;
+}
+
+footer p,
+footer li a {
+  color: #e9eef2;
+}
+
+footer li a:hover,
+footer a[href^="tel:"]:hover {
+  color: #ffffff;
+}
+
+footer .border-b {
+  border-color: rgba(199, 210, 220, 0.2);
+}
+
+footer a[target="_blank"] {
+  border: 1px solid #c7d2dc;
+  border-radius: 6px;
+  color: #ffffff;
+}
+
+footer a[target="_blank"]:hover {
+  background-color: #647789;
+  border-color: #647789;
+  color: #ffffff;
+}
+
+footer .text-white\/40,
+footer .text-white\/45 {
+  color: #c7d2dc;
+}
+
+/* ============================================================================
+   Mobile Action Bar
+   ============================================================================ */
+div.fixed.bottom-0 {
+  background-color: rgba(255, 255, 255, 0.96);
+  border-top: 1px solid #c7d2dc;
+}
+
+div.fixed.bottom-0 a[href^="tel:"] {
+  color: #263746;
+  border-right-color: #c7d2dc;
+}
+
+div.fixed.bottom-0 a[target="_blank"] {
+  background-color: #647789;
+  color: #ffffff;
+}
+
+/* ============================================================================
+   Subtle Motion (Respects Reduced Motion)
+   ============================================================================ */
+.hero-reveal {
+  animation: heroRise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-reveal-delay-1 {
+  animation: heroRise 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+
+.hero-reveal-delay-2 {
+  animation: heroRise 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+}
+
+.hero-reveal-delay-3 {
+  animation: heroRise 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+}
+
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal-block {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-block[data-visible="true"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.tab-panel-enter {
+  animation: panelFade 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes panelFade {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal-block {
+    opacity: 1;
+    transform: none;
+  }
+}
